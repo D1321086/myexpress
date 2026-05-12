@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣歷年電費調漲監測站 | Taiwan Electricity Price Monitor</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡️ 台灣歷年電費調漲監測站</h1>
+            <p>紀錄自 2018 年以來台灣電力價格的調升軌跡與數據</p>
+        </header>
+
+        <section class="card glass">
+            <h2>新增調價紀錄</h2>
+            <form id="priceForm">
+                <div class="form-group">
+                    <label for="date">調整日期</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">項目說明</label>
+                    <input type="text" id="name" placeholder="例如：平均電價 (調幅 11%)" required>
+                </div>
+                <div class="form-group">
+                    <label for="price">平均單價 (元/度)</label>
+                    <input type="number" step="0.0001" id="price" placeholder="例如：3.4518" required>
+                </div>
+                <button type="submit" class="btn-primary">儲存資料</button>
+            </form>
+        </section>
+
+        <section class="card glass list-section">
+            <div class="list-header">
+                <h2>電費歷史紀錄表格</h2>
+                <div class="search-box">
+                    <input type="text" id="search" placeholder="搜尋項目或日期...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="priceTable">
+                    <thead>
+                        <tr>
+                            <th>調整日期</th>
+                            <th>項目說明</th>
+                            <th>平均單價 (TWD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 資料由 JS 填入 -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="javascripts/main.js"></script>
+</body>
+</html>
